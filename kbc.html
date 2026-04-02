@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="CSS/kbc.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+    <script src="JS/kbc.js"></script>
+    <title>KBC</title>
+</head>
+<body>
+
+
+    <audio src="Audio/StartAudio.mpeg" id="startAudio"></audio>
+    <audio src="Audio/timerAudio.mpeg" id="timerAudio"></audio>
+    <audio src="Audio/last10SecAudio.mpeg" id="last10SecAudio"></audio>
+    <audio src="Audio/rightAnsAudio.mpeg" id="rightAnsAudio"></audio>
+    <audio src="Audio/wrongAnsAudio.mpeg" id="wrongAnsAudio"></audio>
+    <audio src="Audio/lifeLineAudio.mpeg" class="lifeLineAudio"></audio>
+    <audio src="Audio/7CroreAudio.mp3" id="7CroreAudio"></audio>
+
+ 
+<!-- Rules -->
+    <div id="container" class="container" >
+        <h3>1. Total Questions</h3>
+        <p>KBC contains 15 progressively challenging questions that the player must answer one by one.</p>
+        <h3>2. Money Tree</h3>
+        <p>Each correct answer increases the prize amount, with important safe levels at Question 5 (₹10,000),<br>Question 10 (₹3,20,000), and Question 15 (₹7 Crore jackpot); once a safe level is reached, the player cannot fall<br> below it even if they answer later questions incorrectly.</p>
+        <h3>3. Lifelines</h3>
+        <p>Players can use lifelines such as 50:50 (removes two wrong options), Audience Poll<br> (shows audience vote percentages), Phone-A-Friend (ask a friend),<br> Flip the Question (get a new question),<br> and Double Dip (two attempts but no other lifelines for that question).</p>
+        <h3>4. Answering Rules</h3>
+        <p>Each question has four options—A, B, C, and D—and the player must select one;<br> answering correctly moves them forward, while a wrong answer ends the game and drops<br>them to the last safe level.</p>
+        <h3>5. Quit Option</h3>
+        <p>The player may quit at any time, taking home the current winning amount without risking a wrong answer.</p>
+        <h3>6. Timer (Optional)</h3>
+        <p>Some versions use a 45-second timer for early questions, and this can be added if the game supports it.</p>
+        <h3>7. End of Game</h3>
+        <p>The game ends if the player answers all 15 questions correctly (winning ₹7 Crore), chooses to quit, or gives a wrong answer.</p>
+        <br><br>
+        
+        <img src="Images/Amitabh1.png" id="amitabh1">
+        <input type="checkbox" id="termsCondition"><b><span>By playing the KBC game, the player agrees to follow all rules, use lifelines fairly, avoid cheating, and accept all decisions as final.</span></b><br>
+        <button id="start" disabled>Start</button><button id="quit">Quit</button >
+    </div>
+
+    <img src="Images/KBC_Logo.png" id="kbcLogo" class="kbcLogo">
+    
+<!-------- Question Frame ---------->
+    <div id="secondFrame" hidden>
+        <img src="Images/Amitabh2.png" id="Amitabh2" class="Amitabh2" >
+
+    <!-- Life Line -->
+        <div class="lifeLineDiv">
+            <center>
+
+                <div id="queChange" class="lifeLines">
+                    <img src="Images/quesChange.png" id="quesChange">
+                </div>
+
+                <div id="callAFrnd" class="lifeLines">
+                    <img src="Images/callAFreind.png" id="callAFreind">
+                </div>
+
+                <div id="AudPoll" class="lifeLines">
+                    <img src="Images/audiancePoll.png" id="audiancePoll">
+                </div>
+            <!-- AudiancePoll Box -->
+                <div id="AudPollBox" hidden>
+                    <p>A: <span id="pollA"></span></p>
+                    <p>B: <span id="pollB"></span></p>
+                    <p>C: <span id="pollC"></span></p>
+                    <p>D: <span id="pollD"></span></p>
+                    <button id="pollOkBtn">Ok</button>
+                </div>
+                <div id="exprtAdvice" class="lifeLines">
+                    <img src="Images/expertAdvise.webp" id="expertAdvise">
+                </div>
+            </center>
+        </div>
+    <!-- Phone div -->
+        <div id="Phone">
+            <p id="frndAns">Your Friend Says :- </p>
+        </div>
+
+    <!--   Lifeline Box End's    -->
+        
+    <!-- Scorev Board -->
+        <div class="scoreBoard">
+            <p>Question :- <span id="questionNo"></span> </p>
+            <p>Prize Won :- <span id="prizeWon"></span> </p>
+        </div>
+
+    <!-- Timer and Start -->
+        <div class="timerAndStart">
+            <button id="quitTest">Quit</button>
+            <div id="startBtnAttch"></div>
+            <div id="startBtn">
+                <button id="startTest">Start</button>
+            </div>
+            <div id="timerContainer">
+                <h2 id="timer"></h2>
+            </div>
+        </div>
+
+    <!-- MCQ Frame / Prize Pool -->
+        <div id="mcqFrame">
+
+        <!-- Questions -->
+            <div id="questionDiv">
+                <center><h2 id="question">Question Goes Here</h2></center>
+            </div><br><br>
+
+        <!-- Answers -->
+            <div id="ansDiv" class="ansDiv">
+                <button id="opt1">Option A</button>
+                <button id="opt2">Option B</button><br><br>
+                <button id="opt3">Option C</button>
+                <button id="opt4">Option D</button>
+            </div>
+
+        <!-- Prize Pool -->
+            <div id="prizePool" class="prizePool">
+                <center>
+                    <div class="prizeAmt" id="sevenCr">7 Crores</div>
+                    <div class="prizeAmt" id="oneCr">1 Crore</div>
+                    <div class="divider"></div>
+                    <div class="prizeAmt" id="fiftyLakh">50,00,000</div>
+                    <div class="prizeAmt" id="twentyFiveLakh">25,00,000</div>
+                    <div class="prizeAmt" id="twelveLakh">12,50,000</div>
+                    <div class="prizeAmt" id="sixLakh">6,40,000</div>
+                    <div class="prizeAmt" id="threeLakh">3,20,000</div>
+                    <div class="prizeAmt" id="oneLakh">1,60,000</div>
+                    <div class="prizeAmt" id="eightyThousand">80,000</div>
+                    <div class="divider"></div>
+                    <div class="prizeAmt" id="fortyThousand">40,000</div>
+                    <div class="prizeAmt" id="twentyThousand">20,000</div>
+                    <div class="prizeAmt" id="tenThousand">10,000</div>
+                    <div class="prizeAmt" id="fiveThousand">5,000</div>
+                    <div class="prizeAmt" id="twoThousand">2,000</div>
+                    <div class="prizeAmt" id="oneThousand">1000</div>
+                </center>
+            </div>
+        </div>
+    </div>
+    
+<!-- Result Frame -->
+    <div id="resultFrame" hidden>
+        <h1 id="message">MESSAGE</h1>
+        <img src="Images/kbcCheque.jpeg" id="kbcCheque">
+        <p id="username">User</p>
+        <p id="prize">xx,xxx,xxx</p>
+        <p id="date"></p>
+        <button id="restart">Restart</button>
+
+    </div>
+    
+
+</body>
+</html>

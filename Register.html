@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> KBC Registration Form</title>
+    <link rel="stylesheet" type="text/css" href="CSS/Register.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="JS/Register.js"></script>
+</head>
+<body>
+    
+    <div class="container">
+
+    <!-- Clock System -->
+        <div class="timeContainer">
+            <center>
+                <div class="timer">
+                    <h2 id="time">Time</h2>
+                </div>
+
+                <div class="timeFrame">
+                    <img src=".." id="dayTimeImg">
+                </div>
+
+                <div class="dayTime">
+                    <h2 id="dayTimeMsg">Good Afternoon</h2>
+                </div>
+            </center>
+        </div>
+
+    <!-- Form Container -->
+        <div class="formContainer">
+            <div class="userDetail">
+                <p>User Detail</p>
+            </div>
+            <div class="form">
+        <!-- All Labels -->
+                <div  class="label">
+                    <label>Name :- </label>
+                    <label>Age :- </label>
+                    <label>Email :- </label>
+                    <label>Password :- </label>
+                    <label>Mobile :- </label>
+                    <label>Date Of Birth :- </label>
+                    <label>Time Of Birth :- </label>
+                   
+                </div>
+        <!-- All Inputs -->
+                <div class="input">
+                    <input type="text" id="nameInput" onkeypress="return /[a-zA-Z\s]/.test(event.key)">
+                    <input type="text" id="ageInput" onkeypress="return /[0-9]/.test(event.key)" maxlength="2">
+                    <input type="text" id="emailInput">
+                    <input type="password" id="passwordInput" placeholder="Minimum 8 Character" >
+                    <i class="fa fa-eye" id="show" aria-hidden="true"></i><i class="fa fa-eye-slash" id="hide" aria-hidden="true" ></i>
+                    <input type="text" id="mobileNoInput" onkeypress=" return /[0-9]/.test(event.key)" maxlength="10">
+                    <input type="date" id="dobInput">
+                    <input type="time" id="timeInput">
+                     
+                </div>
+            </div>
+        <!-- Captcha Handler -->
+            <div class="captchaContainer">
+            <!-- Gender Start -->
+                <label>Gender :- </label>
+                <input type="radio" name="gender" id="male"><span class="genderLabel">Male</span>
+                <input type="radio" name="gender" id="female"><span class="genderLabel">Female</span>
+            <!-- Gender End's -->
+
+                <br><br>
+            <!-- CAPTCHA -->
+                <label>Captcha :- </label>
+                <s><span id="captcha">Captcha</span></s><br><br>
+                <label>Enter Captcha :- </label>
+                <input type="text" id="enterCaptcha">
+                <button id="refreshCaptcha">Refresh</button><br><br><br>
+            <!-- Form Submission -->
+                <button id="submitBtn" disabled >Submit</button>
+            </div>
+        <!-- Image Selecter -->
+            <div class="imageSelector">
+                <div class="previewImg">
+                    <img src="" id="previewImg" hidden>
+                </div>
+                <input type="file" id="img" accept="image/*">
+            </div>
+        </div>
+        <div id="note">
+            <p>Password Must Contain :-<br><br> 1. A Uppercase Character,<br>
+                                            2. A Lowercase Character,<br>
+                                            3. A Digit,<br>
+                                            4. A Special Character,<br>
+                                            5. Minimum Length = 8 .
+            </p>     
+        </div>
+    </div>
+</body>
+</html>
